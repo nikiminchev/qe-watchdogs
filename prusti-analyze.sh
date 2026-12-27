@@ -1,0 +1,39 @@
+#!/bin/bash
+# prusti-analyze.sh v0.1 (public edition) — derived view of a prusti-watch
+# report: for every completed iteration — Δt since the previous one and
+# Δaccuracy; for every iteration the RSS envelope seen by the "nothing new"
+# probes between the numbers; a status line for the current iteration.
+# Pure awk. Reads the report, writes the derived file. Touches nothing else.
+#
+# QE_REPORT / QE_DERIVED / QE_HOME — paths (defaults under $HOME/qe-watchdogs).
+
+QE_HOME_DIR="${QE_HOME:-$HOME/qe-watchdogs}"
+REPORT="${QE_REPORT:-$QE_HOME_DIR/prusti-report.txt}"
+DERIVED="${QE_DERIVED:-$QE_HOME_DIR/prusti-derived.txt}"
+awk -F' \| ' '
+function ts(s,  a) { split(s,a,/[ .:]/); return a[1]*86400 + a[4]*3600 + a[5]*60 + a[6] }
+function fmt(n)    { return (n<0 ? "-" : n "s") }
+{
+  t = ts($1); rest = $2; lastT = $1; lastR = rest
+  if (rest ~ /^НОВ/) {
+    match(rest, /iter=[0-9]+/);  it = substr(rest,RSTART+5,RLENGTH-5)
+    match(rest, /acc=[-0-9.]+/); ac = substr(rest,RSTART+4,RLENGTH-4)
+    d  = (prevT>0 ? t-prevT : -1)
+    if (prevA!="" && ac!="") { da = ac-prevA; das = sprintf("%+.2f", da) } else { das = "-" }
+    tag = (rest ~ /ПРОБИВ/ ? " ПРОБИВ" : "")
+    printf "  %s | iter=%-3s acc=%-12s Δt=%-6s Δacc=%s%s\n", $1, it, ac, fmt(d), das, tag
+    if (smin!="") printf "        rss на изминалата итерация: %s–%s MB (%d проби)\n", smin, smax, scnt
+    prevT=t; prevA=ac; smin=""; smax=""; scnt=0
+  } else if (rest ~ /^нищо ново/) {
+    match(rest, /rss=[0-9]+/); r = substr(rest,RSTART+4,RLENGTH-4)+0
+    scnt++; if (smin==""||r<smin) smin=r; if (r>smax) smax=r
+  } else if (rest ~ /^(СТАРТ:|ВНИМАНИЕ:|СВОДКА:)/) {
+    printf "\n  %s | %s\n", $1, rest
+    prevT=0; prevA=""; smin=""; smax=""; scnt=0
+  }
+}
+END {
+  printf "\nТЕКУЩО към последния ред: %s | %s\n", lastT, lastR
+  if (smin!="") printf "Текуща итерация досега: %d проби, rss %s–%s MB\n", scnt, smin, smax
+}
+' "$REPORT" > "$DERIVED"
