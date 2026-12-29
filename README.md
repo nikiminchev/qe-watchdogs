@@ -30,6 +30,8 @@ bash prusti-analyze.sh              # view the derived timeline
 
 All paths are environment variables (`QE_HOME`, `QE_LOG`, `QE_OUTDIR`, `QE_PREFIX`, `QE_REMOTE_LOG`, `QE_REMOTE_DIR`, `QE_POLL_SEC`, `QE_TARGET_ITER`, `QE_THR`); defaults live under `~/qe-watchdogs`. Mute without restart: `touch ~/qe-watchdogs/prusti-mute`. Swap a melody by overwriting the `.oga` file.
 
+For the compute host side — what to do when `pw.x` dies or the server reboots — see the **[restart playbook](docs/restart.md)**.
+
 ## Restart after a reboot (laptop side)
 
 A laptop reboot costs exactly two commands. The run on the compute host never notices; the report, the derived view and the whole timeline survive on disk. `prusti-analyze` computes Δt and Δaccuracy across the gap, and the watcher writes a START line that marks it honestly.
