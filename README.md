@@ -4,7 +4,7 @@ Bash watchdogs for long Quantum ESPRESSO (`pw.x`) runs — the runs that take ho
 
 Co-developed by Nikolay Minchev with Vibe (Mistral AI, GLM). Field-tested on a real 438-atom DFT interface relaxation (ZrO₂ film on a corund substrate) — a first SCF cycle of ~30 iterations over a full day.
 
-## The four dogs
+## The five dogs
 
 | Script | Where it runs | What it does |
 |---|---|---|
@@ -12,6 +12,7 @@ Co-developed by Nikolay Minchev with Vibe (Mistral AI, GLM). Field-tested on a r
 | `qe-stats.sh` | on the compute host | Convergence statistics: iteration table with deltas and tempos, the envelope-of-minima projection (honest under oscillation), a raw geometric tempo for comparison, expected hours to threshold. Reads only the log. |
 | `prusti-watch.sh` | on your laptop | A night watcher with a voice: probes the compute host over SSH, appends a timestamped report, plays a melody on every new SCF accuracy value, a fanfare when it breaks below a known envelope, writes a summary when `pw.x` exits. Never stops or restarts anything. |
 | `prusti-analyze.sh` | on your laptop | Derived view of the report: Δt and Δaccuracy per iteration, RSS envelope per iteration, current status line. Pure awk. |
+| `prusti-view.sh` | on your laptop | The view loop with a name: runs `prusti-analyze.sh` once a minute, guarded by a pidfile (no duplicate loops), visible in `ps` by name, survives terminal close. Replaces the raw `while true; do …; done &` one-liner, which dies with its terminal, masquerades as a bare `bash` in `ps`, and silently allows duplicates. |
 
 ## Quick start
 
@@ -28,6 +29,19 @@ bash prusti-analyze.sh              # view the derived timeline
 ```
 
 All paths are environment variables (`QE_HOME`, `QE_LOG`, `QE_OUTDIR`, `QE_PREFIX`, `QE_REMOTE_LOG`, `QE_REMOTE_DIR`, `QE_POLL_SEC`, `QE_TARGET_ITER`, `QE_THR`); defaults live under `~/qe-watchdogs`. Mute without restart: `touch ~/qe-watchdogs/prusti-mute`. Swap a melody by overwriting the `.oga` file.
+
+## Restart after a reboot (laptop side)
+
+A laptop reboot costs exactly two commands. The run on the compute host never notices; the report, the derived view and the whole timeline survive on disk. `prusti-analyze` computes Δt and Δaccuracy across the gap, and the watcher writes a START line that marks it honestly.
+
+```bash
+nohup bash ~/qe-watchdogs/prusti-watch.sh >> ~/qe-watchdogs/watch.log 2>&1 &
+nohup bash ~/qe-watchdogs/prusti-view.sh  >> ~/qe-watchdogs/view.log  2>&1 &
+# optional, in a spare terminal:
+tail -F ~/qe-watchdogs/prusti-derived.txt
+```
+
+Verify: `pgrep -af 'prusti-watch|prusti-view'` should show exactly one of each. Two rules: never reboot mid-judgment — wait for the current accuracy value to land in the report first; and the first ρ (orders of magnitude per iteration) after a restart has no clean predecessor, so it is "fatherless" — the next one restores the chain.
 
 ## What they encode (the real value)
 
@@ -55,4 +69,4 @@ MPL-2.0. Documentation and scripts are © Nikolay Minchev, co-developed with Vib
 
 #qe-watchdogs (български)
 
-Пазачи на дълги Quantum ESPRESSO изпълнения — четири bash скрипта, родени от реална 438-атомна релаксация на интерфейс и нейните нощни смени. Проверка на живо с присъда и хеш-верига (`qe-check`), статистика на конвергенцията с обвивката на минимумите (`qe-stats`), нощен наблюдател с глас и фанфари от лаптопа (`prusti-watch`) и производният му поглед (`prusti-analyze`). Тайните са вкъщи: нито едно име на машина, нито един частен път. MPL-2.0.
+Пазачи на дълги Quantum ESPRESSO изпълнения — пет bash скрипта, родени от реална 438-атомна релаксация на интерфейс и нейните нощни смени. Проверка на живо с присъда и хеш-верига (`qe-check`), статистика на конвергенцията с обвивката на минимумите (`qe-stats`), нощен наблюдател с глас и фанфари от лаптопа (`prusti-watch`) и производният му поглед (`prusti-analyze`). Тайните са вкъщи: нито едно име на машина, нито един частен път. MPL-2.0.
