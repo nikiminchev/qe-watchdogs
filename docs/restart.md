@@ -6,7 +6,7 @@ same setup as the dogs themselves: `pw.x` on a remote host reached over
 SSH, the watcher on your laptop. All names are variables — nothing here
 knows your hostnames or directories.
 
-Conventions (same as the README):
+Conventions (same as the README; every variable is defined in the [variable reference](variables.md)):
 
 ```bash
 export QE_SSH_HOST=server        # the compute host
