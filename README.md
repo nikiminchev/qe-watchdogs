@@ -28,9 +28,9 @@ setsid nohup prusti-watch.sh >/dev/null 2>&1 &
 bash prusti-analyze.sh              # view the derived timeline
 ```
 
-All paths are environment variables (`QE_HOME`, `QE_LOG`, `QE_OUTDIR`, `QE_PREFIX`, `QE_REMOTE_LOG`, `QE_REMOTE_DIR`, `QE_POLL_SEC`, `QE_TARGET_ITER`, `QE_THR`); defaults live under `~/qe-watchdogs`. Mute without restart: `touch ~/qe-watchdogs/prusti-mute`. Swap a melody by overwriting the `.oga` file.
+All paths are environment variables (`QE_HOME`, `QE_LOG`, `QE_OUTDIR`, `QE_PREFIX`, `QE_REMOTE_LOG`, `QE_REMOTE_DIR`, `QE_POLL_SEC`, `QE_TARGET_ITER`, `QE_THR`); defaults live under `~/qe-watchdogs`. The full legend — every `QE_*` variable, its meaning, its default and which dog reads it — is in **[docs/variables.md](docs/variables.md)**. Mute without restart: `touch ~/qe-watchdogs/prusti-mute`. Swap a melody by overwriting the `.oga` file.
 
-For the compute host side — what to do when `pw.x` dies or the server reboots — see the **[restart playbook](docs/restart.md)**.
+For the compute host side — what to do when `pw.x` dies or the server reboots — see the **[restart playbook](docs/restart.md)**. Every variable named anywhere is defined once in the **[variable reference](docs/variables.md)**.
 
 ## Restart after a reboot (laptop side)
 
