@@ -60,7 +60,7 @@ Script output is in Bulgarian, by the author's convention.
 ## Honest limitations
 
 - No novelty is claimed: these are field instruments from one project, not a framework.
-- Versions here are the working versions as deployed (qe-check v0.1.16, qe-stats v0.1.2, prusti-watch v0.5, prusti-analyze v0.1); paths were generalized for publication, behaviour is unchanged.
+- Versions here are the working versions as deployed (qe-check v0.1.16, qe-stats v0.1.2, prusti-watch v0.6 with night-silence mode, prusti-analyze v0.2 with ρ); paths were generalized for publication, behaviour is unchanged.
 - The convergence diagnosis encodes the mixing behaviour of one interface system (local-TF mixing, β = 0.1); other systems may wobble differently.
 
 ## License
@@ -71,4 +71,4 @@ MPL-2.0. Documentation and scripts are © Nikolay Minchev, co-developed with Vib
 
 #qe-watchdogs (български)
 
-Пазачи на дълги Quantum ESPRESSO изпълнения — пет bash скрипта, родени от реална 438-атомна релаксация на интерфейс и нейните нощни смени. Проверка на живо с присъда и хеш-верига (`qe-check`), статистика на конвергенцията с обвивката на минимумите (`qe-stats`), нощен наблюдател с глас и фанфари от лаптопа (`prusti-watch`) и производният му поглед (`prusti-analyze`). Тайните са вкъщи: нито едно име на машина, нито един частен път. MPL-2.0.
+Пазачи на дълги Quantum ESPRESSO изпълнения — пет bash скрипта, родени от реална 438-атомна релаксация на интерфейс и нейните нощни смени. Проверка на живо с присъда и хеш-верига (`qe-check`), статистика на конвергенцията с обвивката на минимумите (`qe-stats`), нощен наблюдател с глас, фанфари и нощен режим на тишина (`prusti-watch`), производният му поглед (`prusti-analyze`) и цикълът за гледане с име (`prusti-view`). Три документа пазят знанието: какво да правиш при срив ([restart playbook](docs/restart.md)), какво значи всяка променлива ([variable reference](docs/variables.md)) и кога свършва run-ът ([convergence forecasting](docs/forecast.md)). Тайните са вкъщи: нито едно име на машина, нито един частен път. MPL-2.0.
