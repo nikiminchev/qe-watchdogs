@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# prusti-watch.sh v0.5 (public edition) — a watchdog with a voice for long
+# prusti-watch.sh v0.6 (public edition) — a watchdog with a voice for long
 # Quantum ESPRESSO (pw.x) runs on a remote machine.
 #
 # What it does:
@@ -20,6 +20,12 @@
 #   v0.4  chosen voices: NEW = bell, BREAK = alarm clock, DEAD = error;
 #   v0.5  self-composed melodies (ffmpeg-synthesized .oga); swap a melody
 #         simply by overwriting the file — no restart needed.
+#
+#   v0.6  rho — convergence rate, orders of magnitude per iteration
+#         rho_k = log10(acc_{k-1}/acc_k), printed on every NEW/BREAKTHROUGH
+#         line. Reference points: fast regime ~0.4, flat tail ~0.1-0.15,
+#         plateau ~0, new ionic step: rho<0. Born in the night of iter 137,
+#         2026-12-29, tested live on a 438-atom interface relaxation.
 #
 # The public edition replaces hard-coded hosts and paths with environment
 # variables; the logic is unchanged.
@@ -169,12 +175,13 @@ while true; do
     rss=$(awk -F= '/^RSS=/{print $2}' <<<"$out")
 
     if [ "$acc" != "$last_acc" ] && [ "$acc" != "-" ] && [ -n "$acc" ]; then
+      rho=$(awk -v p="$last_acc" -v a="$acc" 'BEGIN{if(p+0>0 && a+0>0) printf "%.2f", log(p/a)/log(10); else print "-"}')
       if [ -n "$ENVELOPE_KNOWN" ] && awk -v a="$acc" -v e="$ENVELOPE_KNOWN" 'BEGIN{exit !(a+0<e+0)}'; then
-        log "НОВО ПРОБИВ под обвивката: iter=$iter acc=$acc Ry (pw=$FINAL_PW save=$FINAL_SAVE rss=$rss)"
+        log "НОВО ПРОБИВ под обвивката: iter=$iter acc=$acc Ry (pw=$FINAL_PW save=$FINAL_SAVE rss=$rss) ρ=$rho"
         notify "ПРОБИВ!" "iter=$iter acc=$acc Ry"
         beep "$SND_BREAK" 5
       else
-        log "НОВО: iter=$iter acc=$acc Ry (pw=$FINAL_PW rss=$rss)"
+        log "НОВО: iter=$iter acc=$acc Ry (pw=$FINAL_PW rss=$rss) ρ=$rho"
         notify "Нова итерация $iter" "точност $acc Ry"
         beep "$SND_NEW" 1
       fi
