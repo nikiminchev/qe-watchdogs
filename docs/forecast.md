@@ -50,6 +50,24 @@ Every correction moved the window for an honest reason visible in the
 points 146–147 widened the window; the recovery 148–149 narrowed it
 again. The forecast never jumped at the best or worst single point.
 
+## The fork in the worked example (2026-12-29, step 2)
+
+The tail went flat: over iterations 146-150 the improvement rate rho
+fell to 0.04-0.21 and the corridor barely moved. A linear read of the
+tail would predict "many more hours". The rule R/(rho x dt) did not
+agree: it kept the last window at ~23:06-23:30.
+
+Then came the jump after the flat tail: iteration 151 landed at
+acc = 5.3e-7 with rho = 0.46, and the final verdict arrived at
+23:30:54 (iteration 152, 3.3e-7) - in the middle of the predicted
+window. The forecast was fulfilled; the flat tail was a pause, not a
+plateau.
+
+Lesson, now part of the method: when the tail is flat, do not
+extrapolate linearly. Read R/(rho x dt) on every iteration and
+correct honestly - the last order of magnitude is the slowest, and
+it can hide a jump.
+
 ## What this is for
 
 Not precision — honesty. An exact ETA for a chaotic SCF tail is not
