@@ -1,0 +1,32 @@
+# Changelog
+
+## prusti-watch
+- v0.1 (2026-12-26) - first probe loop; caught the crash of the run
+  on its first probe.
+- v0.2 (2026-12-26) - summary via `bash -s` heredoc (fixes output
+  polluted by the remote command logger).
+- v0.3 (2026-12-26) - sound, mute without restart (touch/rm file).
+- v0.5 (2026-12-26) - self-composed melodies (ffmpeg synth):
+  new / break / dead.
+- v0.6 (2026-12-28) - public release; rho in the report; envelope
+  file read on every probe (change without restart); night mode.
+- v0.7 (2026-12-28) - the full orchestra: JOB DONE detection
+  (final melody), dead sound, notify-send always.
+- v0.7.1 (2026-12-28) - patch on the derived-report parser.
+
+## prusti-analyze
+- v0.1 (2026-12-27) - derived report (dt/dacc/rss) from NEW lines.
+- v0.2 (2026-12-28) - rho added; restart-proof accounting.
+- v0.3 (2026-12-30) - adaptive dacc: scientific notation below
+  0.005 Ry (readable micro-level finals).
+
+## prusti-check
+- v0.1.16 (2026-12-27) - current; counts started vs completed
+  iterations.
+
+## prusti-stats
+- v0.1.2 - current.
+
+## prusti-view
+- v0.1 (2026-12-29) - the glance: one screen, current iteration,
+  acc, pw state, rss.
