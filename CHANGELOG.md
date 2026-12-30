@@ -19,6 +19,9 @@
 - v0.2 (2026-12-28) - rho added; restart-proof accounting.
 - v0.3 (2026-12-30) - adaptive dacc: scientific notation below
   0.005 Ry (readable micro-level finals).
+- v0.3.1 (2026-12-30) - portable FS: -F"|" + space trimming; no
+  backslashes in the script, so it survives any paste channel
+  byte-for-byte.
 
 ## prusti-check
 - v0.1.16 (2026-12-27) - current; counts started vs completed

@@ -1,27 +1,38 @@
 #!/bin/bash
-# prusti-analyze.sh v0.1 (public edition) — derived view of a prusti-watch
+# prusti-analyze.sh v0.3.1 (public edition) — derived view of a prusti-watch
 # report: for every completed iteration — Δt since the previous one and
 # Δaccuracy; for every iteration the RSS envelope seen by the "nothing new"
 # probes between the numbers; a status line for the current iteration.
 # Pure awk. Reads the report, writes the derived file. Touches nothing else.
 #
+# v0.3.1 (2026-12-30): portable field separator -F'|' + space trimming —
+#   no backslashes in the FS, so the script survives any paste channel
+#   byte-for-byte (a chat-paste once mangled the escaped-pipe variant);
+#   adaptive Δacc: below 0.005 Ry the delta is printed in scientific
+#   notation (-8.9e-07) instead of a meaningless -0.00.
+# v0.2: ρ (orders per iteration) in the summary; Δt/Δacc survive restarts.
 # QE_REPORT / QE_DERIVED / QE_HOME — paths (defaults under $HOME/qe-watchdogs).
 
 QE_HOME_DIR="${QE_HOME:-$HOME/qe-watchdogs}"
 REPORT="${QE_REPORT:-$QE_HOME_DIR/prusti-report.txt}"
 DERIVED="${QE_DERIVED:-$QE_HOME_DIR/prusti-derived.txt}"
-awk -F' \| ' '
+awk -F'|' '
 function ts(s,  a) { split(s,a,/[ .:]/); return a[1]*86400 + a[4]*3600 + a[5]*60 + a[6] }
 function fmt(n)    { return (n<0 ? "-" : n "s") }
 {
+  sub(/^[ ]+/, "", $1); sub(/[ ]+$/, "", $1); sub(/^[ ]+/, "", $2)
   t = ts($1); rest = $2; lastT = $1; lastR = rest
   if (rest ~ /^НОВ/) {
     match(rest, /iter=[0-9]+/);  it = substr(rest,RSTART+5,RLENGTH-5)
     match(rest, /acc=[-0-9.]+/); ac = substr(rest,RSTART+4,RLENGTH-4)
+    rh = "-"; if (match(rest, /ρ=[-0-9.]+/)) { rh = substr(rest, RSTART, RLENGTH); sub(/ρ=/, "", rh) }
     d  = (prevT>0 ? t-prevT : -1)
-    if (prevA!="" && ac!="") { da = ac-prevA; das = sprintf("%+.2f", da) } else { das = "-" }
+    if (prevA!="" && ac!="") {
+      da = ac-prevA; ad = (da<0 ? -da : da)
+      das = (ad>0 && ad<0.005 ? sprintf("%+.1e", da) : sprintf("%+.2f", da))
+    } else { das = "-" }
     tag = (rest ~ /ПРОБИВ/ ? " ПРОБИВ" : "")
-    printf "  %s | iter=%-3s acc=%-12s Δt=%-6s Δacc=%s%s\n", $1, it, ac, fmt(d), das, tag
+    printf "  %s | iter=%-3s acc=%-12s Δt=%-6s Δacc=%s ρ=%-5s%s\n", $1, it, ac, fmt(d), das, rh, tag
     if (smin!="") printf "        rss на изминалата итерация: %s–%s MB (%d проби)\n", smin, smax, scnt
     prevT=t; prevA=ac; smin=""; smax=""; scnt=0
   } else if (rest ~ /^нищо ново/) {
@@ -29,7 +40,7 @@ function fmt(n)    { return (n<0 ? "-" : n "s") }
     scnt++; if (smin==""||r<smin) smin=r; if (r>smax) smax=r
   } else if (rest ~ /^(СТАРТ:|ВНИМАНИЕ:|СВОДКА:)/) {
     printf "\n  %s | %s\n", $1, rest
-    prevT=0; prevA=""; smin=""; smax=""; scnt=0
+    smin=""; smax=""; scnt=0   # v0.2: prevT/prevA се пазят — Δt/Δacc живеят през рестарти
   }
 }
 END {
