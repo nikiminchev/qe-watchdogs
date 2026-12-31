@@ -26,8 +26,8 @@
   \033[1;33m on, \033[0m off (octal, awk-portable), so the line
   keeps its highlight in any terminal, pipe or pager. Coloring
   the viewing pipe was refuted in the field — the source must
-  paint itself. First tried live on zephyrus during the
-  stage-010 relaxation night, then synced to the canon.
+  paint itself. First tried live during a real
+  relaxation night, then synced to the canon.
 
 ## prusti-check
 - v0.1.16 (2026-12-27) - current; counts started vs completed
@@ -39,4 +39,4 @@
 ## prusti-view
 - v0.1 (2026-12-29) - the glance: one screen, current iteration,
   acc, pw state, rss.
-","uri":"repo://nikiminchev/qe-watchdogs/sha/41e755181702826b66a70645bad41ce734dc68da/contents/CHANGELOG.md"},"type":"resource"}]}
+\
