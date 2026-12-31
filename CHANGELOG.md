@@ -13,6 +13,16 @@
 - v0.7 (2026-12-28) - the full orchestra: JOB DONE detection
   (final melody), dead sound, notify-send always.
 - v0.7.1 (2026-12-28) - patch on the derived-report parser.
+- v0.7.3 (2026-12-31) - memory across restarts: the last announced
+  accuracy and convergence count are recovered from the report —
+  no re-announcing, no false deltas after a laptop reboot.
+- v0.8 (2026-12-31) - night mode: full silence between
+  QE_QUIET_FROM/QE_QUIET_TO (default 23:00–08:00); the report
+  still records everything. Also in the public edition: the
+  ionic-step and JOB DONE melodies, and the self-rising
+  envelope (2x hysteresis) — ported from the private
+  deployment, now env-var clean (QE_ENVELOPE_FILE).
+
 
 ## prusti-analyze
 - v0.1 (2026-12-27) - derived report (dt/dacc/rss) from NEW lines.
@@ -39,4 +49,4 @@
 ## prusti-view
 - v0.1 (2026-12-29) - the glance: one screen, current iteration,
   acc, pw state, rss.
-\
+\","uri":"repo://nikiminchev/qe-watchdogs/sha/951a0cf62a7f63e02ee4380e954fab77782b2f03/contents/CHANGELOG.md"},"type":"resource"}]}
