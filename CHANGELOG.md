@@ -25,6 +25,10 @@
 
 
 ## prusti-analyze
+- v0.3.3 (2027-01-01) - probe-counter grammar (1 проба, N проби);
+  optional HWM line: true peak RSS of pw.x from the kernel (VmHWM),
+  probed over ssh when QE_SSH_HOST is set; thresholds <=88 GB green,
+  88-90 yellow, >90 red.
 - v0.1 (2026-12-27) - derived report (dt/dacc/rss) from NEW lines.
 - v0.2 (2026-12-28) - rho added; restart-proof accounting.
 - v0.3 (2026-12-30) - adaptive dacc: scientific notation below
