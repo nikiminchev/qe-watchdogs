@@ -63,6 +63,12 @@ Script output is in Bulgarian, by the author's convention.
 - Versions here are the working versions as deployed (qe-check v0.1.16, qe-stats v0.1.2, prusti-watch v0.6 with night-silence mode, prusti-analyze v0.2 with ρ); paths were generalized for publication, behaviour is unchanged.
 - The convergence diagnosis encodes the mixing behaviour of one interface system (local-TF mixing, β = 0.1); other systems may wobble differently.
 
+## Infrastructure & how to help
+
+The compute server behind the reference run has 96 GB DDR4 (four DIMMs, AM4), and the heaviest calculations already peak at 81 GB — swap is one bad day away. The platform ceiling is 128 GB, reached by replacing the two smallest DIMMs.
+
+**Needed: 2× 32 GB DDR4 UDIMM (3200 MHz, ECC or non-ECC).** If an upgrade left you with spare modules, they have a home here — open a GitHub issue. Donated hardware is credited by name in the run reports, with consent.
+
 ## License
 
 MPL-2.0. Documentation and scripts are © Nikolay Minchev, co-developed with Vibe (Mistral AI, GLM), released under the Mozilla Public License 2.0.
@@ -72,3 +78,5 @@ MPL-2.0. Documentation and scripts are © Nikolay Minchev, co-developed with Vib
 #qe-watchdogs (български)
 
 Пазачи на дълги Quantum ESPRESSO изпълнения — пет bash скрипта, родени от реална 438-атомна релаксация на интерфейс и нейните нощни смени. Проверка на живо с присъда и хеш-верига (`qe-check`), статистика на конвергенцията с обвивката на минимумите (`qe-stats`), нощен наблюдател с глас, фанфари и нощен режим на тишина (`prusti-watch`), производният му поглед (`prusti-analyze`) и цикълът за гледане с име (`prusti-view`). Три документа пазят знанието: какво да правиш при срив ([restart playbook](docs/restart.md)), какво значи всяка променлива ([variable reference](docs/variables.md)) и кога свършва run-ът ([convergence forecasting](docs/forecast.md)). Тайните са вкъщи: нито едно име на машина, нито един частен път. MPL-2.0.
+
+**Инфраструктура и как да помогнете:** изчислителният сървър зад еталонния run е с 96 GB DDR4 (четири модула, AM4), а най-тежките сметки вече пикират на 81 GB — суапът е на един лош ден разстояние. Таванът на платформата е 128 GB, достига се със смяна на двата най-малки модула. **Търсим: 2× 32 GB DDR4 UDIMM (3200 MHz, ECC или не).** Ако ъпгрейд ви е оставил модули без работа — тук те имат дом; пишете през GitHub issue. Дареното се кредитира по име в рапортите, с ваше съгласие.
